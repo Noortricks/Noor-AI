@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Noor-AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#0f0f1a;color:white;text-align:center;padding:20px}
+h1{color:#ff4d8d}
+#chat{background:white;color:black;height:300px;overflow:auto;padding:10px;border-radius:15px;text-align:left}
+input{width:70%;padding:10px;border-radius:20px;border:none}
+button{padding:10px 15px;background:#ff4d8d;color:white;border:none;border-radius:20px}
+</style>
+</head>
+<body>
+<h1>💖 Noor-AI 💖</h1>
+<p>Hi! Main Noor-AI hun, Made by Noor</p>
+<div id="chat"><p><b>Noor-AI:</b> Assalam-o-Alaikum! Kaisi ho Noor? Mujhse kuch poocho.</p></div>
+<br>
+<input id="msg" placeholder="Yahan likho...">
+<button onclick="send()">Send</button>
+
+<script>
+function send(){
+let m=document.getElementById("msg").value;
+let c=document.getElementById("chat");
+c.innerHTML += "<p><b>Tum:</b> "+m+"</p>";
+let reply="Wah! Acha sawal hai. Main abhi seekh rahi hun, lekin tum boht smart ho!";
+if(m.toLowerCase().includes("hi")||m.toLowerCase().includes("salam")) reply="Walaikum Salam! Kaisi ho?";
+if(m.toLowerCase().includes("kaun")) reply="Main Noor-AI hun, Noor ne mujhe banaya hai!";
+if(m.toLowerCase().includes("amazon")) reply="Amazon ke liye pehle Fiverr pe VA account banao, wo free hai!";
+c.innerHTML += "<p><b>Noor-AI:</b> "+reply+"</p>";
+document.getElementById("msg").value="";
+}
+</script>
+</body>
+</html>
