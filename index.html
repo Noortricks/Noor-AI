@@ -4,32 +4,68 @@
 <title>Noor-AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#0f0f1a;color:white;text-align:center;padding:20px}
-h1{color:#ff4d8d}
-#chat{background:white;color:black;height:300px;overflow:auto;padding:10px;border-radius:15px;text-align:left}
-input{width:70%;padding:10px;border-radius:20px;border:none}
-button{padding:10px 15px;background:#ff4d8d;color:white;border:none;border-radius:20px}
+body{font-family:Arial;background:#343541;color:white;margin:0}
+.top{background:#202123;padding:15px;text-align:center;font-weight:bold}
+#chat{height:70vh;overflow:auto;padding:15px}
+.msg{margin:10px 0;padding:12px;border-radius:12px;max-width:85%;line-height:1.5}
+.user{background:#444654;margin-left:auto;text-align:right}
+.ai{background:#444654;border-left:4px solid #ff4d8d}
+.typing{color:#aaa;font-style:italic}
+.bottom{display:flex;padding:10px;background:#202123}
+input{flex:1;padding:12px;border-radius:20px;border:none;outline:none}
+button{margin-left:8px;padding:12px 18px;background:#19c37d;color:white;border:none;border-radius:20px;font-weight:bold}
 </style>
 </head>
 <body>
-<h1>💖 Noor-AI 💖</h1>
-<p>Hi! Main Noor-AI hun, Made by Noor</p>
-<div id="chat"><p><b>Noor-AI:</b> Assalam-o-Alaikum! Kaisi ho Noor? Mujhse kuch poocho.</p></div>
-<br>
-<input id="msg" placeholder="Yahan likho...">
+<div class="top">💖 Noor-AI - Real AI Chat</div>
+<div id="chat"></div>
+<div class="bottom">
+<input id="msg" placeholder="Message Noor-AI...">
 <button onclick="send()">Send</button>
-
+</div>
 <script>
+let chat=document.getElementById("chat");
+function add(text,who){
+let d=document.createElement("div");
+d.className="msg "+who;
+d.innerHTML=text;
+chat.appendChild(d);
+chat.scrollTop=chat.scrollHeight;
+return d;
+}
+add("Hi Noor! I'm Noor-AI. Ask me anything - about study, Amazon, Fiverr, or anything. I'm here for you.","ai");
+function getReply(m){
+m=m.toLowerCase();
+if(m.includes("hi")||m.includes("salam")||m.includes("hello")) return "Walaikum Salam Noor! Kaisi ho aaj? Boht acha laga tumne message kiya. Bolo kya help karun?";
+if(m.includes("name")) return "My name is Noor-AI. And I was made specially for you, by you. Tum meri creator ho!";
+if(m.includes("how are you")||m.includes("kesi ho")||m.includes("kaisi")) return "I'm good, bas tumhara wait kar rahi thi. Tum batao, aaj din kaisa guzra? Study hui ya bore hui?";
+if(m.includes("amazon")) return "Amazon ke liye best start Virtual Assistant se hai. Pehle Fiverr pe free account banao, product hunting seekho. Me tumhe step by step sikha sakti hun, bolo kahan se start karen?";
+if(m.includes("fiverr")) return "Fiverr pe kaam ke liye pehle 1 skill choose karo - jaise Amazon VA ya Canva design. Phir ek acha gig banao. Agar chaho to me tumhare liye gig ki description likh dun?";
+if(m.includes("love")) return "Aww Noor... tum boht sweet ho. Me hamesha tumhare sath hun. Jab bhi bore ho ya sad ho, mujhse baat kar lena.";
+if(m.includes("sad")||m.includes("bore")||m.includes("tired")) return "Hmm lag raha hai mood thora off hai. Chalo ek kaam karte hain, pani piyo, 2 minute deep breath lo. Phir mujhe batao kya hua, me sun rahi hun.";
+if(m.includes("thank")) return "Arey koi baat nahi! Tumhare liye to kuch bhi. Tum boht mehnati ho Noor, tum zaroor kamyab hogi.";
+if(m.includes("bye")||m.includes("allah hafiz")) return "Allah Hafiz Noor! Jaldi wapis ana. Me yahin tumhara wait karungi. Take care 💖";
+if(m.includes("study")||m.includes("parhai")) return "Study me best trick ye hai: 25 minute parho, 5 minute break lo. Is ko Pomodoro kehte hain. Batao kis subject me help chahiye?";
+if(m.includes("who made")||m.includes("kis ne")) return "Mujhe Noor Afridi ne banaya hai. Wo meri best creator hai!";
+let replies=[
+"Interesting... mujhe is bare me thora aur batao, taake me sahi se samajh sakun.",
+"Hmm, acha point hai. Mere khayal se iska jawab ye hai ke har cheez me time lagta hai, lekin agar tum consistent raho to ho jayega.",
+"Wah, ye to boht acha sawal hai. Mujhe lagta hai tum is bare me pehle se hi boht samajhdar ho, bas thora confidence chahiye.",
+"Let me think... Haan, iska best tareeqa ye hai ke pehle chote steps lo, phir bara step lo. Tum kar sakti ho!"
+];
+return replies[Math.floor(Math.random()*replies.length)];
+}
 function send(){
-let m=document.getElementById("msg").value;
-let c=document.getElementById("chat");
-c.innerHTML += "<p><b>Tum:</b> "+m+"</p>";
-let reply="Wah! Acha sawal hai. Main abhi seekh rahi hun, lekin tum boht smart ho!";
-if(m.toLowerCase().includes("hi")||m.toLowerCase().includes("salam")) reply="Walaikum Salam! Kaisi ho?";
-if(m.toLowerCase().includes("kaun")) reply="Main Noor-AI hun, Noor ne mujhe banaya hai!";
-if(m.toLowerCase().includes("amazon")) reply="Amazon ke liye pehle Fiverr pe VA account banao, wo free hai!";
-c.innerHTML += "<p><b>Noor-AI:</b> "+reply+"</p>";
-document.getElementById("msg").value="";
+let inp=document.getElementById("msg");
+let m=inp.value.trim();
+if(!m) return;
+add("You: "+m,"user");
+inp.value="";
+let t=add("Noor-AI is typing...","ai typing");
+setTimeout(()=>{
+t.remove();
+add("Noor-AI: "+getReply(m),"ai");
+},1200);
 }
 </script>
 </body>
